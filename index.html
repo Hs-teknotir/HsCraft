@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HsCraft - Handmade with Heart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --beige: #F5F5DC;
+            --light-brown: #D2B48C;
+            --olive: #6B8E23;
+            --dark-brown: #5C4033;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Georgia', serif;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', 'Georgia', serif;
+            font-weight: 500;
+        }
+
+        body {
+            background-color: var(--beige);
+            color: var(--dark-brown);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background: linear-gradient(45deg, 
+                rgba(92, 64, 51, 0.8), 
+                rgba(107, 142, 35, 0.8)),
+                url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6735f33e-2049-4770-8781-2bed05dbf6ae.png') no-repeat center/cover fixed;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            animation: gradientShift 8s ease infinite;
+            background-size: 200% 200%;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .slogan {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--olive);
+            color: white;
+            padding: 1.1rem 2.5rem;
+            margin-top: 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 2px solid var(--olive);
+            box-shadow: 0 4px 15px rgba(107, 142, 35, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn:hover {
+            color: var(--olive);
+            box-shadow: 0 10px 25px rgba(107, 142, 35, 0.4);
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.6s cubic-bezier(0.53, 0.21, 0, 1);
+            z-index: -1;
+        }
+        
+        .btn:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--olive);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        section {
+            margin-bottom: 60px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 3rem;
+            color: var(--dark-brown);
+            position: relative;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: var(--light-brown);
+            margin: 15px auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            border: 1px solid rgba(210, 180, 140, 0.2);
+            transform: translateY(0);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .eco-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--olive);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark-brown);
+        }
+
+        .product-price {
+            font-weight: bold;
+            color: var(--olive);
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            font-size: 1.1rem;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .story-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .story-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .story-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark-brown);
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px -10px rgba(0,0,0,0.1);
+            position: relative;
+            border: 1px solid rgba(210, 180, 140, 0.2);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+        
+        .testimonial:hover {
+            transform: translateY(-8px) translateZ(10px);
+            box-shadow: 0 25px 50px -15px rgba(0,0,0,0.15);
+        }
+        
+        .testimonial:hover {
+            transform: translateY(-5px);
+        }
+
+        .testimonial::before {
+            content: '"';
+            font-size: 5rem;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            color: rgba(107, 142, 35, 0.1);
+            font-family: serif;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--olive);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid rgba(210, 180, 140, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark-brown);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--olive);
+            box-shadow: 0 0 0 3px rgba(107, 142, 35, 0.2);
+        }
+
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        footer {
+            background: var(--dark-brown);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            color: var(--beige);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            display: inline-block;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .social-icon i {
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            animation: modalOpen 0.4s ease;
+        }
+
+        @keyframes modalOpen {
+            from {transform: scale(0.9); opacity: 0;}
+            to {transform: scale(1); opacity: 1;}
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body i {
+            font-size: 3rem;
+            color: var(--olive);
+            margin-bottom: 1rem;
+        }
+
+        .modal-body h3 {
+            margin-bottom: 1rem;
+        }
+
+        .modal-body p {
+            margin-bottom: 2rem;
+        }
+
+        .modal-btn {
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5rem;
+            }
+
+            .slogan {
+                font-size: 1.2rem;
+            }
+
+            .btn {
+                padding: 10px 25px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">HsCraft</div>
+        <div class="slogan">Crafting Stories with Hands & Heart</div>
+        <a href="#products" class="btn">Explore Products</a>
+    </header>
+
+    <main>
+        <section id="products">
+            <div class="container">
+                <h2>Our Handmade Collection</h2>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="eco-badge">ECO-FRIENDLY</div>
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/547cf50d-79a7-4ac1-8ddf-7721eb3e95ee.png" alt="Handwoven rattan basket with intricate patterns, natural brown color" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-title">Traditional Rattan Basket</h3>
+                            <p>Perfect for storage or decorative purposes, handwoven by artisans in Central Java.</p>
+                            <div class="product-price">Rp 250.000</div>
+                            <a href="#" class="btn">Order Now</a>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5e35a69d-ae9a-4266-a89c-9c5671e3250e.png" alt="Wooden wall decor with carved floral motifs in earthy tones" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-title">Carved Wood Wall Art</h3>
+                            <p>Beautifully carved teak wood panels featuring traditional Indonesian motifs.</p>
+                            <div class="product-price">Rp 450.000</div>
+                            <a href="#" class="btn">Order Now</a>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e17843ab-5409-44c1-8c8c-e0ce4da7c767.png" alt="Eco-friendly bamboo lamp with soft white shade, natural materials" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-title">Bamboo Table Lamp</h3>
+                            <p>Sustainable lighting solution crafted from locally sourced bamboo.</p>
+                            <div class="product-price">Rp 320.000</div>
+                            <a href="#" class="btn">Order Now</a>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/224c2c1b-2c78-497d-9cc7-ef6d0192c1b8.png" alt="Set of ceramic bowls with blue batik patterns, handpainted" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-title">Batik Ceramic Set</h3>
+                            <p>Traditional Indonesian batik patterns on high-quality ceramic plates and bowls.</p>
+                            <div class="product-price">Rp 380.000</div>
+                            <a href="#" class="btn">Order Now</a>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2d9ef6d4-585d-42cb-9667-4e74f71d8121.png" alt="Recycled paper notebooks with handmade covers featuring floral designs" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-title">Eco Notebook Set</h3>
+                            <p>Set of 3 notebooks made from recycled paper with pressed flower covers.</p>
+                            <div class="product-price">Rp 150.000</div>
+                            <a href="#" class="btn">Order Now</a>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a722f6a2-94c0-4760-a235-70a9ae95dfde.png" alt="Handmade macrame wall hanging with beige cords and wooden beads" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-title">Macrame Wall Hanging</h3>
+                            <p>Intricate macrame design adds bohemian charm to any room decor.</p>
+                            <div class="product-price">Rp 280.000</div>
+                            <a href="#" class="btn">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <h2>About HsCraft</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>Founded in 2018, HsCraft began as a small initiative to preserve traditional Indonesian craftsmanship while providing sustainable livelihood for rural artisans.</p>
+                        <p>Our mission is to bridge the gap between traditional artisans and modern consumers by creating beautiful, functional home decor pieces that tell a story.</p>
+                        <p>All our products are made with natural, sustainable materials and follow environmentally responsible production processes. We work directly with artisan communities in Java and Bali to ensure fair wages and preserve cultural heritage.</p>
+                        <p>When you purchase from HsCraft, you're not just buying a product - you're supporting Indonesian craftsmanship and sustainable practices.</p>
+                        <a href="#story" class="btn">Learn Our Story</a>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1cd8c112-ef20-47ee-b10e-2796eebbcd67.png" alt="Artisan hands weaving rattan in a traditional workshop setting">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="story">
+            <div class="container">
+                <h2>The Story Behind Our Products</h2>
+                <div class="story-cards">
+                    <div class="story-card">
+                        <h3>Traditional Rattan Weaving</h3>
+                        <p>These baskets are woven by a small community in Jepara who have practiced this craft for generations. Using sustainably harvested rattan, each piece requires 3-5 days of skilled handiwork.</p>
+                        <p>The patterns tell stories from Javanese folklore, passed down through oral tradition and now preserved in these functional artworks.</p>
+                    </div>
+                    <div class="story-card">
+                        <h3>Eco-conscious Materials</h3>
+                        <p>Our notebooks are made from recycled office paper collected from schools and businesses in Jakarta, processed at a women's cooperative that provides employment opportunities for single mothers.</p>
+                        <p>The flower petals pressed into the covers are collected from temple offerings in Bali that would otherwise go to waste.</p>
+                    </div>
+                    <div class="story-card">
+                        <h3>Wood Carving Heritage</h3>
+                        <p>The intricate carvings on our wooden decor are inspired by ancient temple reliefs in Central Java. Our master carver is Pak Suwarto, a third-generation artisan from Jepara.</p>
+                        <p>Each piece is carved from plantation teak wood, ensuring no deforestation of natural teak forests.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <div class="container">
+                <h2>What Our Customers Say</h2>
+                <div class="testimonials">
+                    <div class="testimonial">
+                        <div class="testimonial-text">
+                            <p>I absolutely love my rattan baskets! The craftsmanship is exceptional and they add such warmth to my living room. Knowing they're made sustainably makes me appreciate them even more.</p>
+                        </div>
+                        <div class="testimonial-author">- Sarah K., Jakarta</div>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-text">
+                            <p>The wooden wall art exceeded my expectations. The detail is incredible and it arrived beautifully packaged with a handwritten note from the artist. Will definitely be purchasing more items from HsCraft!</p>
+                        </div>
+                        <div class="testimonial-author">- Michael T., Singapore</div>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-text">
+                            <p>As someone who cares about ethical shopping, I'm so happy to have found HsCraft. Their products are stunning and their commitment to fair trade and sustainability is genuine.</p>
+                        </div>
+                        <div class="testimonial-author">- Aisha M., Bandung</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2>Get In Touch</h2>
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <p>Or contact us directly:</p>
+                        <a href="https://wa.me/6281234567890" class="btn" style="margin-top: 10px;">WhatsApp Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>HsCraft</h3>
+                    <p>Crafting Stories with Hands & Heart</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p>hello@hscraft.com</p>
+                    <p>+62 812 3456 7890</p>
+                    <p>Jl. Kerajinan No. 10, Yogyakarta</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <span class="social-icon">
+                            <i class="icon-instagram"></i>
+                        </span>
+                        <span class="social-icon">
+                            <i class="icon-tiktok"></i>
+                        </span>
+                        <span class="social-icon">
+                            <i class="icon-facebook"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+                <p>© 2023 HsCraft. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body">
+                <i class="fas fa-check-circle"></i>
+                <h3>Thank You!</h3>
+                <p>Your message has been sent successfully. We'll get back to you soon.</p>
+                <button class="btn modal-btn">Okay</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Modal form handling
+        const form = document.querySelector('form');
+        const modal = document.getElementById('successModal');
+        
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            modal.style.display = 'flex';
+            this.reset();
+        });
+
+        // Close modal
+        document.querySelector('.close-modal').addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+        
+        document.querySelector('.modal-btn').addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+
+        // Close when clicking outside modal
+        window.addEventListener('click', function(e) {
+            if (e.target == modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
+
